@@ -36,7 +36,13 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true,
-              "externalDependencies": ["@google/genai"]
+              "externalDependencies": [
+                "@google/genai",
+                "@angular/ssr",
+                "@angular/common",
+                "@angular/core",
+                "@angular/platform-server"
+              ]
             }
           },
           "defaultConfiguration": "production"
