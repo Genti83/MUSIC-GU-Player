@@ -26,6 +26,7 @@
   },
   "include": [
     "./index.tsx",
+    "./server.ts",
     "./src/**/*.ts"
   ],
   "angularCompilerOptions": {

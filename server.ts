@@ -61,9 +61,16 @@ app.post('/api/gemini/generate', async (req, res) => {
 });
 
 // Serve static files from the browser output directory
+import { existsSync } from 'node:fs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const browserDist = resolve(__dirname, '../browser');
+let browserDist = resolve(__dirname, '../browser');
+if (!existsSync(browserDist)) {
+  browserDist = resolve(__dirname, 'dist/browser');
+}
+if (!existsSync(browserDist)) {
+  browserDist = resolve(__dirname, 'dist');
+}
 app.use(express.static(browserDist));
 
 // Angular SSR catch-all must be LAST

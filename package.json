@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "rm -rf .angular/cache && ng serve",
     "start": "node server.ts",
-    "build": "rm -rf .angular/cache && ng build",
-    "build:android": "rm -rf .angular/cache && ng build && npx cap sync android",
+    "build": "rm -rf .angular/cache && ng build && cp -r dist/browser/* dist/",
+    "build:android": "rm -rf .angular/cache && ng build && cp -r dist/browser/* dist/ && npx cap sync android",
     "preview": "ng serve --configuration=production",
     "lint": "echo 'Linting skipped'"
   },
