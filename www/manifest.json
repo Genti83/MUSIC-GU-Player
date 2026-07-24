@@ -1,0 +1,17 @@
+{
+  "name": "MUSIC-GU Player",
+  "short_name": "MUSIC-GU",
+  "description": "A fully functional offline-capable music player.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#32CD32",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/841/841190.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

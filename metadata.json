@@ -1,0 +1,10 @@
+{
+  "name": "MUSIC-GU Player",
+  "description": "A retro-styled, fully functional music player with audio visualization and Gemini-powered song insights.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

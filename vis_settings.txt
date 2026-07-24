@@ -1,0 +1,101 @@
+505-                             <span class="text-xs text-white font-medium">Dark</span>
+506-                         </button>
+507-    
+508-                         <!-- Light Theme -->
+509-                         <button (click)="setTheme('light')" 
+510-                             class="flex flex-col items-center justify-center p-3 rounded-lg border transition-all"
+511-                             [class.bg-[#333]]="backgroundMode() === 'light'"
+512-                             [class.border-[#32CD32]]="backgroundMode() === 'light'"
+513-                             [class.bg-[#1a1a1a]]="backgroundMode() !== 'light'"
+514-                             [class.border-white/10]="backgroundMode() !== 'light'">
+515-                             <div class="w-8 h-8 rounded-full bg-white border border-gray-300 mb-2"></div>
+516-                             <span class="text-xs text-white font-medium">Light</span>
+517-                         </button>
+518-                     </div>
+519-
+520-                     <div class="grid grid-cols-2 gap-3">
+521-                         <!-- MUSIC-GU Theme -->
+522-                         <button (click)="setMusicGuTheme()" 
+523-                             class="flex flex-col items-center justify-center p-3 rounded-lg border transition-all"
+524-                             [class.bg-[#333]]="backgroundMode() === 'image' && customBackgroundImage() === MUSIC_GU_BG"
+525-                             [class.border-[#32CD32]]="backgroundMode() === 'image' && customBackgroundImage() === MUSIC_GU_BG"
+526-                             [class.bg-[#1a1a1a]]="!(backgroundMode() === 'image' && customBackgroundImage() === MUSIC_GU_BG)"
+527-                             [class.border-white/10]="!(backgroundMode() === 'image' && customBackgroundImage() === MUSIC_GU_BG)">
+528-                             <div class="w-8 h-8 rounded-full bg-[#32CD32]/20 flex items-center justify-center mb-2 overflow-hidden border border-white/10">
+529-                                 <img [src]="MUSIC_GU_BG" (error)="handleImageError($event)" class="w-full h-full object-cover">
+530-                             </div>
+531-                             <span class="text-xs text-white font-medium">MUSIC-GU</span>
+532-                         </button>
+533-    
+534-                         <!-- Custom Image -->
+535-                         <button (click)="bgInput.click()" 
+536-                             class="flex flex-col items-center justify-center p-3 rounded-lg border transition-all"
+537-                             [class.bg-[#333]]="backgroundMode() === 'image' && customBackgroundImage() !== MUSIC_GU_BG"
+538-                             [class.border-[#32CD32]]="backgroundMode() === 'image' && customBackgroundImage() !== MUSIC_GU_BG"
+539-                             [class.bg-[#1a1a1a]]="!(backgroundMode() === 'image' && customBackgroundImage() !== MUSIC_GU_BG)"
+540-                             [class.border-white/10]="!(backgroundMode() === 'image' && customBackgroundImage() !== MUSIC_GU_BG)">
+541-                             <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center mb-2 overflow-hidden">
+542-                                 @if (customBackgroundImage() && customBackgroundImage() !== MUSIC_GU_BG) {
+543-                                    <img [src]="customBackgroundImage()" (error)="handleImageError($event)" class="w-full h-full object-cover">
+544-                                 } @else {
+545-                                    <i class="fa-solid fa-image text-gray-400"></i>
+546-                                 }
+547-                             </div>
+548-                             <span class="text-xs text-white font-medium">Gallery</span>
+549-                         </button>
+550-                         <input #bgInput type="file" accept="image/*" class="hidden" (change)="onBackgroundImageSelected($event)">
+551-                     </div>
+552-                 </div>
+553-             }
+554-
+555:             <!-- SUBMENU: VISUALIZATION SETTINGS -->
+556-             @if (menuView() === 'visualization') {
+557-                 <div>
+558-                     <button (click)="menuView.set('main')" class="mb-4 text-gray-400 hover:text-white flex items-center">
+559-                         <i class="fa-solid fa-arrow-left mr-2"></i> Back to Menu
+560-                     </button>
+561-                     
+562-                     <h3 class="text-[#9370DB] font-bold text-sm uppercase tracking-wider mb-6">Visualizer Settings</h3>
+563-                     
+564-                     <!-- Volume Control -->
+565-                     <div class="mb-6">
+566-                         <div class="flex justify-between mb-2">
+567-                             <span class="text-white text-sm font-bold">Master Volume</span>
+568-                             <span class="text-[#9370DB] text-xs font-mono">{{ (volume() * 100).toFixed(0) }}%</span>
+569-                         </div>
+570-                         <input type="range" min="0" max="1" step="0.01" [value]="volume()" (input)="updateVolume($event)"
+571-                             class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#9370DB]">
+572-                     </div>
+573-                     
+574-                     <!-- Bar Count -->
+575-                     <div class="mb-6">
+576-                         <div class="flex justify-between mb-2">
+577-                             <span class="text-white text-sm font-bold">Bar Count</span>
+578-                             <span class="text-[#9370DB] text-xs font-mono">{{ visualizer.barCount() }} Bars</span>
+579-                         </div>
+580-                         <input type="range" min="35" max="120" [value]="visualizer.barCount()" (input)="updateBarCount($event)"
+581-                             class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#9370DB]">
+582-                         <div class="flex justify-between mt-1 text-gray-500 text-[10px]">
+583-                             <span>35</span>
+584-                             <span>120</span>
+585-                         </div>
+586-                     </div>
+587-
+588-                     <!-- Bar Speed -->
+589-                     <div class="mb-6">
+590-                         <div class="flex justify-between mb-2">
+591-                             <span class="text-white text-sm font-bold">Bar Fall Speed</span>
+592-                             <span class="text-[#9370DB] text-xs font-mono">{{ visualizer.barSpeed() }}%</span>
+593-                         </div>
+594-                         <input type="range" min="1" max="100" [value]="visualizer.barSpeed()" (input)="updateBarSpeed($event)"
+595-                             class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#9370DB]">
+596-                         <div class="flex justify-between mt-1 text-gray-500 text-[10px]">
+597-                             <span>Slow</span>
+598-                             <span>Fast</span>
+599-                         </div>
+600-                     </div>
+601-
+602-                     <!-- Peak Speed -->
+603-                     <div class="mb-6">
+604-                         <div class="flex justify-between mb-2">
+605-                             <span class="text-white text-sm font-bold">Peak Fall Speed</span>

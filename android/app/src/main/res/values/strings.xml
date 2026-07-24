@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Music GU</string>
+    <string name="title_activity_main">Music GU</string>
+    <string name="package_name">com.musicgu.player</string>
+    <string name="custom_url_scheme">com.musicgu.player</string>
+</resources>

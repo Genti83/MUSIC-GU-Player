@@ -1,0 +1,41 @@
+{
+  "name": "music-gu-player",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "ng serve",
+    "start": "node server.ts",
+    "build": "rm -rf .angular/cache && ng build",
+    "build:android": "rm -rf .angular/cache && ng build && npx cap sync android",
+    "preview": "ng serve --configuration=production",
+    "lint": "echo 'Linting skipped'"
+  },
+  "dependencies": {
+    "@angular/build": "^21.1.0",
+    "@angular/cli": "^21.1.0",
+    "@angular/common": "^21.1.0",
+    "@angular/compiler": "^21.1.0",
+    "@angular/compiler-cli": "^21.1.0",
+    "@angular/core": "^21.1.0",
+    "@angular/forms": "^21.1.4",
+    "@angular/platform-browser": "^21.1.0",
+    "@angular/platform-server": "^21.1.0",
+    "@angular/ssr": "^21.1.0",
+    "@capacitor/core": "^8.4.1",
+    "@google/genai": "^1.41.0",
+    "browser-id3-writer": "^6.3.1",
+    "express": "^5.2.1",
+    "music-metadata-browser": "^2.5.11",
+    "rxjs": "^7.8.2",
+    "tailwindcss": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/cli": "^8.4.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.14.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
