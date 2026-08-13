@@ -7,6 +7,12 @@ set -e
 
 echo "🚀 Fillim i build-it të APK-së"
 
+# 0. Sigurohu që local.properties (rruga e Android SDK) ekziston
+if [ ! -f android/local.properties ] && [ -n "$ANDROID_HOME" ]; then
+    echo "🔧 Krijimi i android/local.properties..."
+    echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+fi
+
 # 1. Build-i i app-it Angular
 echo "📦 Build-imi i app-it Angular..."
 npm run build
@@ -18,6 +24,7 @@ npx cap sync android
 # 3. Build-i i APK-së përmes Gradle
 echo "🤖 Build-imi i APK-së..."
 cd android
+chmod +x gradlew
 ./gradlew assembleDebug
 
 # 4. Kopjimi i APK-së në root
