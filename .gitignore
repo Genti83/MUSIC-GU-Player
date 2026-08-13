@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Angular build cache
+.angular/cache
+
+# Android local SDK path (machine-specific)
+android/local.properties
+
+# Locally built APK outputs (use GitHub Actions Artifacts instead)
+MUSIC-GU-Player-debug.apk
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

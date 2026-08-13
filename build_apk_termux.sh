@@ -19,6 +19,12 @@ if [ -z "$JAVA_HOME" ]; then
     echo "✅ JAVA_HOME: $JAVA_HOME"
 fi
 
+# 1b. Sigurohu që local.properties (rruga e Android SDK) ekziston
+if [ ! -f android/local.properties ] && [ -n "$ANDROID_HOME" ]; then
+    echo "🔧 Krijimi i android/local.properties..."
+    echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+fi
+
 # 2. Instaloni dependencat (nëse mungojnë)
 echo "📦 Instalimi i dependencave..."
 npm install --legacy-peer-deps
